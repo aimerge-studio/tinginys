@@ -11,7 +11,7 @@
 This repo holds two things:
 
 - **The calculator**, `site/calc.js`: how much of everything you need for a number of people, or for the biscuits you already have. One file, no dependencies.
-- **The website**, `site/`: the recipe, the calculator, a dessert you can slice on the screen, and reviews from witnesses that cannot be trusted. Plain HTML, CSS and JavaScript. No build step, cookies, tracking or outside requests.
+- **The website**, `site/`: the recipe, the calculator, a dessert you can slice on the screen, and reviews from witnesses that cannot be trusted. Eight more pages cover other versions (no condensed milk, white, chocolate, nuts, lighter), calories, storage and other no-bake desserts. Plain HTML, CSS and JavaScript. No build step, cookies, tracking or outside requests.
 
 ## Use the calculator
 
@@ -35,6 +35,8 @@ calculate({ mode: "biscuits", biscuits: 800 });
 | `nuts` | `true` adds nuts |
 
 The result also has the log length (`logLengthCm`), `slices`, whole cans of condensed milk (`milkCans`) and hours in the fridge (`chillHours`). Amounts are rounded to what a kitchen scale can show.
+
+`scaleAmount(amount, factor, unit)` scales one ingredient of any other recipe with the same rounding. The recipe pages use it.
 
 ## Run it
 
