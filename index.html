@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinginys — desertas, kuriam orkaitė nereikalinga</title>
+  <meta name="description" content="Tikras tinginio receptas, saikingai netikslus tingumo matuoklis ir skaičiuotuvas. Sulaužyk, sumaišyk, šaldyk. Orkaitė gali ilsėtis.">
+  <meta name="theme-color" content="#1b100c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="lt_LT">
+  <meta property="og:title" content="Tinginys — saldžiausias nieko neveikimas">
+  <meta property="og:description" content="Suskaičiuok rąstelį, nupjauk virtualią riekę ir leisk orkaitei pailsėti.">
+  <meta property="og:url" content="https://aimerge-studio.github.io/tinginys/">
+  <link rel="canonical" href="https://aimerge-studio.github.io/tinginys/">
+  <meta property="og:image" content="https://aimerge-studio.github.io/tinginys/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23dfff4f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%23251610'/%3E%3Cpath d='M14 25l12-9 5 12-13 5zM35 12l14 7-7 12-11-6zM34 35l15-5 3 14-14 7zM15 39l12-5 5 13-12 4z' fill='%23efd09b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="calc.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#turinys">Prie turinio</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#pradzia" aria-label="Tinginys — į pradžią">T.</a>
+    <p>NEKEPAMAS DESERTAS</p>
+    <nav aria-label="Pagrindinė navigacija">
+      <a href="#skaiciuotuvas">Skaičiuotuvas</a>
+      <a href="#receptas">Receptas</a>
+      <a href="#atsiliepimai">Atsiliepimai</a>
+    </nav>
+  </header>
+
+  <main id="turinys">
+    <section class="hero" id="pradzia" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Saldus darbas be darbo</p>
+          <h1 id="hero-title">TINGINYS</h1>
+          <p class="hero-lede">Vienintelis kepinys, kuriam orkaitė gali ilsėtis.</p>
+          <p class="hero-intro">Sausainių šukės, tamsi kakava ir šešios valandos kantrybės. Technologiškai — desertas. Dvasiškai — gyvenimo būdas.</p>
+          <a class="button button-acid hero-cta" href="#skaiciuotuvas">Skaičiuoti rąstelį</a>
+          <p class="hero-aside">Nieko neparduodam.<br>Nieko nekepam.<br>Riekę pjaustyti galima.</p>
+        </div>
+
+        <div class="cut-lab">
+          <div class="cut-meta" aria-hidden="true">
+            <span>ŠVIEŽIAS PJŪVIS</span>
+            <span>NR. <span id="cut-count">001</span></span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="tinginys-canvas" width="800" height="800" tabindex="0" role="button" aria-label="Interaktyvus tinginio pjūvis. Spustelėkite arba vilkite skersai, kad nupjautumėte riekę. Klaviatūra: rodyklės renka pjūvį, tarpo klavišas pjauna." aria-describedby="cut-help">
+              Tinginio pjūvis: tamsus kakavos pagrindas su šviesiomis sausainių skiautelėmis.
+            </canvas>
+          </div>
+          <div class="cut-controls">
+            <button class="button button-acid" id="cut-button" type="button">Pjauti dar</button>
+            <p id="cut-help">Spustelėk arba tempk skersai.<br>Su klaviatūra: rodyklės ir tarpas.</p>
+          </div>
+          <p class="sr-only" id="cut-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="hero-bottom">Riekės virtualios. Kantrybė reikalinga tikra.</p>
+    </section>
+
+    <section class="calculator section-light" id="skaiciuotuvas" aria-labelledby="calculator-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 / Skaičiuotuvas</p>
+        <h2 id="calculator-title">Kiek tinginio<br>užteks?</h2>
+        <p>Įrašyk žmones arba tai, ką randi spintelėje. Skaičiuosim mes.</p>
+      </div>
+
+      <form id="calc-form" class="calc-form">
+        <fieldset class="mode-picker">
+          <legend>Nuo ko skaičiuojam?</legend>
+          <label>
+            <input type="radio" name="mode" value="people" checked>
+            <span>Turiu žmonių</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="biscuits">
+            <span>Turiu sausainių</span>
+          </label>
+        </fieldset>
+
+        <div class="calc-inputs">
+          <div id="people-inputs" class="input-group">
+            <label class="number-label" for="people">Kiek valgytojų?</label>
+            <div class="number-field">
+              <input id="people" name="people" type="number" min="0" max="200" step="1" value="8" inputmode="numeric">
+              <span>žmonių</span>
+            </div>
+
+            <div class="range-field">
+              <label for="hunger">Alkis</label>
+              <input id="hunger" name="hunger" type="range" min="0" max="2" step="1" value="1">
+              <div class="range-labels" aria-hidden="true">
+                <span>Po kąsnelį</span>
+                <span>Kaip reikiant</span>
+                <span>Kur mano dalis?</span>
+              </div>
+              <output id="hunger-output" for="hunger">Kaip reikiant — dvi riekės žmogui.</output>
+            </div>
+          </div>
+
+          <div id="biscuit-inputs" class="input-group" hidden>
+            <label class="number-label" for="biscuits">Kiek randi sausainių?</label>
+            <div class="number-field">
+              <input id="biscuits" name="biscuits" type="number" min="0" max="10000" step="5" value="400" inputmode="decimal">
+              <span>gramų</span>
+            </div>
+            <p class="field-note">Paprasti kieti sausainiai. Jau sulaužyti irgi skaičiuojasi.</p>
+          </div>
+
+          <label class="check-field" for="nuts">
+            <input id="nuts" name="nuts" type="checkbox">
+            <span>Įmesk lazdyno riešutų</span>
+          </label>
+        </div>
+      </form>
+
+      <div class="calc-results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h3 id="results-title">Tavo rąstelis</h3>
+          <p id="batch-label">8 žmonėms · normalus alkis</p>
+        </div>
+        <div class="log-visual">
+          <canvas id="log-canvas" width="1200" height="340" aria-hidden="true"></canvas>
+        </div>
+        <dl class="ingredient-list">
+          <div><dt>Sausainių</dt><dd id="result-biscuits">400 g</dd></div>
+          <div><dt>Sviesto</dt><dd id="result-butter">180 g</dd></div>
+          <div><dt>Saldinto kondensuoto pieno</dt><dd id="result-milk">397 g · 1 skardinė</dd></div>
+          <div><dt>Kakavos</dt><dd id="result-cocoa">25 g · apie 4 valg. š.</dd></div>
+          <div id="nuts-result" hidden><dt>Lazdyno riešutų</dt><dd id="result-nuts">70 g</dd></div>
+        </dl>
+        <div class="batch-facts">
+          <p><strong id="result-length">Apie 32 cm</strong><span>rąstelio ilgis</span></p>
+          <p><strong id="result-slices">16 riekių</strong><span>apie 2 cm storio</span></p>
+          <p><strong>Bent 6 val.</strong><span>šaldytuve, geriau per naktį</span></p>
+        </div>
+        <p id="pattern-note" class="pattern-note">Pjūvis viršuje jau prisitaikė.</p>
+        <p id="calc-summary" class="sr-only" aria-live="polite"></p>
+        <p class="zero-note" id="zero-note" hidden>Nulis sausainių — nulis tinginio. Filosofiškai teisinga, skaniau su sausainiais.</p>
+      </div>
+      <noscript><p>Be JavaScript skaičiuotuvas nemąsto, bet žemiau pateiktas pilnas receptas 8 žmonėms veikia ir taip.</p></noscript>
+    </section>
+
+    <section class="recipe" id="receptas" aria-labelledby="recipe-title">
+      <div class="section-heading">
+        <p class="eyebrow">02 / Receptas</p>
+        <h2 id="recipe-title">Orkaitė šiandien<br>laisva.</h2>
+        <p>Tegu nusiramina. Tinginys nekepamas — vienintelė karšta vieta čia yra keptuvė, ir tai trumpai.</p>
+      </div>
+
+      <div class="recipe-base">
+        <h3>Bazė · 8 žmonėms</h3>
+        <ul>
+          <li><span>400 g</span> paprastų sausainių</li>
+          <li><span>180 g</span> sviesto</li>
+          <li><span>397 g</span> saldinto kondensuoto pieno</li>
+          <li><span>25 g</span> kakavos</li>
+          <li><span>70 g</span> lazdyno riešutų, jei norisi traškumo</li>
+        </ul>
+        <p>Skaičiuotuvas perskaičiuoja kiekius, bet ši bazė lieka čia tiems, kurie mėgsta rašyti ant popieriaus.</p>
+      </div>
+
+      <div class="lazy-control">
+        <div class="lazy-heading">
+          <label for="lazy-level">Tingumo lygis</label>
+          <output id="lazy-value" for="lazy-level">1 — kaip iš knygos</output>
+        </div>
+        <input id="lazy-level" type="range" min="1" max="6" step="1" value="1">
+        <div class="range-labels" aria-hidden="true"><span>1 — kaip iš knygos</span><span>6 — absoliutus tinginys</span></div>
+      </div>
+
+      <ol id="method-list" class="method-list">
+        <li>Sausainius sulaužyk į maždaug 1–2 cm gabalėlius. Ne miltus — pjūvyje turi matytis šukės.</li>
+        <li>Nedidelėje keptuvėje ant silpnos ugnies ištirpink sviestą. Įpilk kondensuoto pieno, įberk kakavos ir maišyk, kol mišinys taps vientisas. Neužvirink.</li>
+        <li>Nukašk keptuvę ir palauk apie 5 minutes, kad karštas kakavos mišinys šiek tiek atauštų.</li>
+        <li>Supilk mišinį į sausainius. Jei naudoji riešutus, suberk ir juos. Maišyk, kol visos šukės pasidengs kakava.</li>
+        <li>Dėk masę ant kepimo popieriaus arba maistinės plėvelės. Tvirtai suformuok rąstelį ir sandariai suvyniok.</li>
+        <li>Šaldyk bent 6 valandas, o geriausia per naktį. Pjaustyk maždaug 2 cm riekėmis aštriu peiliu.</li>
+      </ol>
+      <p class="lazy-note">Tingumo lygis keičia tik nurodymus. Kiekiai lieka tokie patys: tingėti galima, gadinti deserto — ne.</p>
+
+      <div class="recipe-notes">
+        <p><strong>Alergenai:</strong> glitenas ir pienas; su riešutais — riešutai. Sausainiuose ar kituose produktuose gali būti sojos, todėl tikrink etiketes.</p>
+        <p><strong>Laikymas:</strong> suvyniotą laikyk šaldytuve ir suvalgyk per 3–4 dienas. Prieš pjaustant leisk kelias minutes pastovėti, jei peilis ginčijasi.</p>
+      </div>
+
+      <div class="sources">
+        <h3>Ką perskaitėm prieš laužydami sausainius</h3>
+        <ol>
+          <li><a href="https://www.lamaistas.lt/receptas/klasikinis-tinginys-su-kakava-64869">Lamaistas.lt — klasikinis tinginys su kakava</a></li>
+          <li><a href="https://www.lamaistas.lt/receptas/naminis-tinginys-11161">Lamaistas.lt — naminis tinginys</a></li>
+          <li><a href="https://www.15min.lt/gyvenimas/naujiena/maistas/prie-arbatos-ar-kavos-kakavinis-skanestas-nuo-tinginio-iki-sausainiu-1632-1282934">15min.lt — kakavinis tinginys su pienu ir cukrumi</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="reviews" id="atsiliepimai" aria-labelledby="reviews-title">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Atsiliepimai</p>
+        <h2 id="reviews-title">Šneka net tie,<br>kurie burnos neturi.</h2>
+      </div>
+
+      <div class="review-list">
+        <blockquote>
+          <p>„Sakiau, kad atsikelsiu po vieno gabalėlio. Melavau. Dabar laikau ir rąstelį, ir visus, kurie atėjo jo pjaustyti.“</p>
+          <cite>Sofa</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Šešios valandos — amžinybė, kai viduje kažkas taip kvepia. Būčiau atsidaręs pats, bet rankų neturiu.“</p>
+          <cite>Šaldytuvas</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Patikrinau letena, ar jau sustingo. Nesustingo. Patikrinsiu dar kartą.“</p>
+          <cite>Katė</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Niekas nenorėjo būti tas, kuris mane paims. Tada visi norėjo dalyvauti.“</p>
+          <cite>Paskutinė riekė</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Ryte skambėjau veltui. Tinginys jau buvo suvalgytas, o žmogus vis tiek vėlavo.“</p>
+          <cite>Žadintuvas</cite>
+        </blockquote>
+        <blockquote>
+          <p>„Oficialiai pareiškiu: šis rąstelis mano plano nepažeidžia. Planas dar neprasidėjo.“</p>
+          <cite>Dieta, prasidedanti pirmadienį</cite>
+        </blockquote>
+      </div>
+      <p class="review-disclaimer">Atsiliepimai išgalvoti. Sofa tikra.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-big">EIK PAGULĖTI. JIS ŠĄLA.</p>
+    <div class="footer-links">
+      <a href="https://github.com/aimerge-studio/tinginys">Pirminis kodas</a>
+      <a href="LICENSE">MIT licencija</a>
+      <a href="#pradzia">Į viršų</a>
+    </div>
+    <p>Padaryta dėl smagumo. Nieko neparduodama, niekas nekepama.</p>
+    <p>© 2026 Tinginys</p>
+  </footer>
+</body>
+</html>
