@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-const { BASE_RECIPE, CAN_GRAMS, calculate, plural, roundTo } = require("./calc.js");
+const { BASE_RECIPE, CAN_GRAMS, calculate, plural, roundTo } = require("../site/calc.js");
 
 describe("Lithuanian pluralisation", () => {
   test("handles teens, tens and repeating singular endings", () => {
