@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinginys: kalorijos 100 g ir vienoje riekėje</title>
+  <meta name="description" content="Klasikinio tinginio kalorijos: apie 450 kcal 100 g ir apie 280 kcal 2 cm riekėje. Skaičiavimas lentele, riešutų ir plonesnės riekės įtaka.">
+  <meta name="theme-color" content="#1b100c">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="lt_LT">
+  <meta property="og:title" content="Tinginys: kalorijos 100 g ir vienoje riekėje">
+  <meta property="og:description" content="Klasikinio tinginio kalorijos: apie 450 kcal 100 g ir apie 280 kcal 2 cm riekėje. Skaičiavimas lentele, riešutų ir plonesnės riekės įtaka.">
+  <meta property="og:url" content="https://aimerge-studio.github.io/tinginys/kalorijos/">
+  <link rel="canonical" href="https://aimerge-studio.github.io/tinginys/kalorijos/">
+  <meta property="og:image" content="https://aimerge-studio.github.io/tinginys/kalorijos/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23dfff4f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%23251610'/%3E%3Cpath d='M14 25l12-9 5 12-13 5zM35 12l14 7-7 12-11-6zM34 35l15-5 3 14-14 7zM15 39l12-5 5 13-12 4z' fill='%23efd09b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../calc.js" defer></script>
+  <script src="../main.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tinginys","item":"https://aimerge-studio.github.io/tinginys/"},{"@type":"ListItem","position":2,"name":"Tinginio kalorijos","item":"https://aimerge-studio.github.io/tinginys/kalorijos/"}]}]}</script>
+</head>
+<body data-cut="classic">
+  <a class="skip-link" href="#turinys">Prie turinio</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../" aria-label="Tinginys, į pradžią">T.</a>
+    <p>NEKEPAMAS DESERTAS</p>
+    <nav aria-label="Pagrindinė navigacija">
+      <a href="../#skaiciuotuvas">Skaičiuotuvas</a>
+      <a href="../#receptas">Receptas</a>
+      <a href="../#atsiliepimai">Atsiliepimai</a>
+    </nav>
+  </header>
+
+  <main id="turinys">
+    <nav class="breadcrumb" aria-label="Puslapio kelias"><a href="../">Tinginys</a> / <span aria-current="page">Tinginio kalorijos</span></nav>
+    <section class="hero page-hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Skaičiai be moralų</p>
+          <h1 id="hero-title">Tinginio kalorijos</h1>
+          <p class="hero-lede">Klasikinio tinginio be riešutų 100 g turi apie 450 kcal, o 2 cm riekė, maždaug 63 g, apie 280 kcal. Skaičiuota iš recepto kiekių: 400 g sausainių, 180 g sviesto, 397 g kondensuoto pieno ir 25 g kakavos, iš viso 1002 g, 16 riekių. Rezultatas apytikslis.</p>
+        </div>
+
+        <div class="cut-lab">
+          <div class="cut-meta" aria-hidden="true">
+            <span>ŠVIEŽIAS PJŪVIS</span>
+            <span>NR. <span id="cut-count">001</span></span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="tinginys-canvas" width="800" height="800" tabindex="0" role="button" aria-label="Interaktyvus tinginio pjūvis. Spustelėkite arba vilkite skersai, kad nupjautumėte riekę. Klaviatūra: rodyklės renka pjūvį, tarpo klavišas pjauna.">Tinginio pjūvis su sausainių skiautelėmis.</canvas>
+          </div>
+          <div class="cut-controls">
+            <button class="button button-acid" id="cut-button" type="button">Pjauti dar</button>
+          </div>
+          <p class="sr-only" id="cut-status" aria-live="polite"></p>
+          <p class="page-joke">Riekė, nuvalgyta stovint prie atidaryto šaldytuvo, turi tiek pat kalorijų kaip ir ta, kuri guli ant lėkštės.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-light" aria-labelledby="kcal-title">
+      <div class="batch">
+        <div>
+          <h2 id="kcal-title">Kiek sveria tavo gabalėlis?</h2>
+          <label class="number-label" for="kcal-grams">Gabalėlio svoris</label>
+          <div class="number-field">
+            <input id="kcal-grams" type="number" min="0" max="5000" step="5" value="60" inputmode="numeric" data-kcal="451">
+            <span>gramų</span>
+          </div>
+        </div>
+        <div>
+          <p class="kcal-result" id="kcal-result" aria-live="polite">apie 270 kcal</p>
+          <p>Skaičiuojame po 451 kcal šimtui gramų: klasikinis receptas su kondensuotu pienu, be riešutų.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-body">
+      <section class="page-section">
+        <h2>Kaip tai suskaičiuota</h2>
+        <p>Paėmėm kiekius iš <a href="../">klasikinio recepto</a> ir kiekvieno produkto energiją 100 g iš Norvegijos maisto sudėties lentelės (Matvaretabellen, ją skelbia Norvegijos maisto saugos tarnyba). Gramus padauginom iš kcal 100 g ir sudėjom, kaip parodyta lentelėje.</p>
+        <p>Iš viso išėjo apie 4520 kcal ir 1002 g masės, tad 100 g turi apie 451 kcal. Padalinus į 16 riekių, viena sveria apie 63 g ir turi apie 280 kcal.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Lentelė"><table>
+          <thead><tr><th scope="col">Produktas</th><th scope="col">Gramai</th><th scope="col">kcal 100 g</th><th scope="col">kcal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Paprasti sausainiai (Marie tipo)</th><td>400</td><td>446</td><td>1784</td></tr>
+            <tr><th scope="row">Sviestas (82 % riebumo)</th><td>180</td><td>744</td><td>1339</td></tr>
+            <tr><th scope="row">Saldintas kondensuotas pienas</th><td>397</td><td>328</td><td>1302</td></tr>
+            <tr><th scope="row">Kakava</th><td>25</td><td>379</td><td>95</td></tr>
+            <tr><th scope="row">Iš viso</th><td>1002</td><td>451</td><td>4520</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="page-section">
+        <h2>Kodėl skaičius tik apytikslis</h2>
+        <p>Daugiausia kalorijų duoda sausainiai (apie 40 %), sviestas ir kondensuotas pienas (po maždaug 30 %), o kakava vos apie 2 %.</p>
+        <p>Mes paėmėm Marie tipo sausainius ir 82 % riebumo sviestą. Kitos maisto lentelės ar kitas sausainių prekės ženklas pastumtų rezultatą maždaug į 440–455 kcal 100 g. Tikslesnis skaičius yra ant tavo pakuočių: pakeisk lentelės reikšmes ir perskaičiuok.</p>
+      </section>
+      <section class="page-section">
+        <h2>Kiek prideda riešutai</h2>
+        <p>70 g lazdyno riešutų (apie 670 kcal 100 g) prideda maždaug 470 kcal. Masė tampa 1072 g ir apie 4990 kcal, tad 100 g turi apie 465 kcal, o viena iš 16 riekių apie 310 kcal, tai yra apie 30 kcal daugiau nei be riešutų. Daugiau apie juos: <a href="../su-riesutais/">tinginys su riešutais</a>.</p>
+      </section>
+      <section class="page-section">
+        <h2>Ką keičia plonesnė riekė</h2>
+        <p>Kalorijos priklauso nuo svorio, o svoris nuo storio. Tą patį 32 cm rąstelį pjaustant plonai, riekių daugėja, o bendra suma lieka ta pati. Nori mažiau vienoje riekėje, pjaustyk plonesnę. Nori daugiau, nupjauk dar vieną.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Lentelė"><table>
+          <thead><tr><th scope="col">Riekės storis</th><th scope="col">Riekių iš rąstelio</th><th scope="col">Svoris</th><th scope="col">kcal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 cm</th><td>32</td><td>apie 31 g</td><td>apie 140</td></tr>
+            <tr><th scope="row">1,5 cm</th><td>apie 21</td><td>apie 47 g</td><td>apie 210</td></tr>
+            <tr><th scope="row">2 cm</th><td>16</td><td>apie 63 g</td><td>apie 280</td></tr>
+            <tr><th scope="row">3 cm</th><td>apie 11</td><td>apie 94 g</td><td>apie 420</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="page-section">
+        <h2>Dažni klausimai</h2>
+        <h3>Kiek kalorijų turi viena tinginio riekė?</h3>
+        <p>Apie 280 kcal, jei tai 2 cm riekė iš klasikinio rąstelio be riešutų (16 riekių, apie 63 g). Su lazdyno riešutais apie 310 kcal.</p>
+        <h3>Kiek kalorijų turi 100 g tinginio?</h3>
+        <p>Apie 450 kcal be riešutų ir apie 465 kcal su riešutais. Tai skaičiavimas iš recepto kiekių, ne laboratorinis matavimas.</p>
+        <h3>Kodėl kitose svetainėse kalorijos kitokios?</h3>
+        <p>Kitas receptas reiškia kitokį sviesto, sausainių ir kondensuoto pieno santykį, o kitas prekės ženklas keičia skaičių dar kartą. Todėl šis rezultatas tinka tik šiam receptui.</p>
+      </section>
+      <section class="page-section">
+        <h2>Ką perskaitėm</h2>
+        <ul class="sources-list">
+          <li><a href="https://www.matvaretabellen.no/en/biscuit-sweet-marie/">Matvaretabellen (Norvegijos maisto sudėties lentelė). Biscuit, sweet, Marie: 446 kcal / 100 g</a></li>
+          <li><a href="https://www.matvaretabellen.no/en/butter/">Matvaretabellen. Butter: 744 kcal / 100 g</a></li>
+          <li><a href="https://www.matvaretabellen.no/en/milk-condensed-sweetened/">Matvaretabellen. Milk, condensed, sweetened: 328 kcal / 100 g</a></li>
+          <li><a href="https://www.matvaretabellen.no/en/cocoa-powder/">Matvaretabellen. Cocoa powder: 379 kcal / 100 g</a></li>
+          <li><a href="https://www.matvaretabellen.no/en/hazelnuts/">Matvaretabellen. Hazelnuts: 670 kcal / 100 g</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <nav class="more" aria-labelledby="more-title">
+    <h2 id="more-title">Kiti tinginiai</h2>
+    <ul>
+      <li><a href="../">Klasikinis su kondensuotu pienu</a></li>
+      <li><a href="../be-kondensuoto-pieno/">Be kondensuoto pieno</a></li>
+      <li><a href="../baltas-tinginys/">Baltas tinginys</a></li>
+      <li><a href="../su-sokoladu/">Su šokoladu</a></li>
+      <li><a href="../su-riesutais/">Su riešutais</a></li>
+      <li><a href="../sveikas-tinginys/">Sveikesnis tinginys</a></li>
+      <li><a href="../kaip-laikyti/">Kaip laikyti tinginį</a></li>
+      <li><a href="../nekepti-desertai/">Nekepti desertai</a></li>
+    </ul>
+  </nav>
+
+  <footer class="site-footer">
+    <p class="footer-big">EIK PAGULĖTI. JIS ŠĄLA.</p>
+    <div class="footer-links">
+      <a href="../">Pradžia</a>
+      <a href="https://github.com/aimerge-studio/tinginys">Pirminis kodas</a>
+      <a href="https://github.com/aimerge-studio/tinginys/blob/main/LICENSE">MIT licencija</a>
+      <a href="#turinys">Į viršų</a>
+    </div>
+    <p>Padaryta dėl smagumo. Nieko neparduodama, niekas nekepama.</p>
+    <p>© 2026 Tinginys</p>
+  </footer>
+</body>
+</html>

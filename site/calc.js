@@ -116,5 +116,14 @@
     };
   }
 
-  return { BASE_RECIPE, CAN_GRAMS, calculate, plural, roundTo };
+  // Scales one ingredient of any recipe. Counted things (eggs, dates) stay whole.
+  function scaleAmount(amount, factor, unit) {
+    const exact = amount * clamp(finiteNumber(factor, 0), 0, 100);
+    if (exact === 0) return 0;
+    if (factor === 1) return amount;
+    if (unit === "vnt." || exact < 50) return Math.max(1, Math.round(exact));
+    return roundTo(exact, 5);
+  }
+
+  return { BASE_RECIPE, CAN_GRAMS, calculate, plural, roundTo, scaleAmount };
 });

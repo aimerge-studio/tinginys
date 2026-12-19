@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tinginys — desertas, kuriam orkaitė nereikalinga</title>
-  <meta name="description" content="Tikras tinginio receptas, saikingai netikslus tingumo matuoklis ir skaičiuotuvas. Sulaužyk, sumaišyk, šaldyk. Orkaitė gali ilsėtis.">
+  <title>Tinginio receptas su kondensuotu pienu ir skaičiuotuvas</title>
+  <meta name="description" content="Tinginio receptas su kondensuotu pienu, kakava ir sausainiais. Skaičiuotuvas pasako, kiek ko reikia tavo svečiams. Orkaitės nereikia.">
   <meta name="theme-color" content="#1b100c">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="lt_LT">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="calc.js" defer></script>
   <script src="main.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Recipe","name":"Tinginys su kondensuotu pienu","description":"Tinginio receptas su kondensuotu pienu, kakava ir sausainiais. Skaičiuotuvas pasako, kiek ko reikia tavo svečiams. Orkaitės nereikia.","image":"https://aimerge-studio.github.io/tinginys/og.png","url":"https://aimerge-studio.github.io/tinginys/","inLanguage":"lt","recipeCategory":"Desertas","recipeCuisine":"Lietuviška","recipeYield":"16 riekių","prepTime":"PT20M","totalTime":"PT380M","recipeIngredient":["400 g paprastų sausainių","180 g sviesto","397 g saldinto kondensuoto pieno","25 g kakavos","70 g lazdyno riešutų, jei norisi traškumo"],"recipeInstructions":[{"@type":"HowToStep","text":"Sausainius sulaužyk į maždaug 1–2 cm gabalėlius. Ne miltus — pjūvyje turi matytis šukės."},{"@type":"HowToStep","text":"Nedidelėje keptuvėje ant silpnos ugnies ištirpink sviestą. Įpilk kondensuoto pieno, įberk kakavos ir maišyk, kol mišinys taps vientisas. Neužvirink."},{"@type":"HowToStep","text":"Nukašk keptuvę ir palauk apie 5 minutes, kad karštas kakavos mišinys šiek tiek atauštų."},{"@type":"HowToStep","text":"Supilk mišinį į sausainius. Jei naudoji riešutus, suberk ir juos. Maišyk, kol visos šukės pasidengs kakava."},{"@type":"HowToStep","text":"Dėk masę ant kepimo popieriaus arba maistinės plėvelės. Tvirtai suformuok rąstelį ir sandariai suvyniok."},{"@type":"HowToStep","text":"Šaldyk bent 6 valandas, o geriausia per naktį. Pjaustyk maždaug 2 cm riekėmis aštriu peiliu."}]}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#turinys">Prie turinio</a>
@@ -42,7 +43,10 @@
           <h1 id="hero-title">TINGINYS</h1>
           <p class="hero-lede">Vienintelis kepinys, kuriam orkaitė gali ilsėtis.</p>
           <p class="hero-intro">Sausainių šukės, tamsi kakava ir šešios valandos kantrybės. Technologiškai — desertas. Dvasiškai — gyvenimo būdas.</p>
-          <a class="button button-acid hero-cta" href="#skaiciuotuvas">Skaičiuoti rąstelį</a>
+          <div class="hero-links hero-cta">
+            <a class="button button-acid" href="#skaiciuotuvas">Skaičiuoti rąstelį</a>
+            <a href="#receptas">Iškart prie recepto</a>
+          </div>
           <p class="hero-aside">Nieko neparduodam.<br>Nieko nekepam.<br>Riekę pjaustyti galima.</p>
         </div>
 
@@ -152,8 +156,8 @@
     <section class="recipe" id="receptas" aria-labelledby="recipe-title">
       <div class="section-heading">
         <p class="eyebrow">02 / Receptas</p>
-        <h2 id="recipe-title">Orkaitė šiandien<br>laisva.</h2>
-        <p>Tegu nusiramina. Tinginys nekepamas — vienintelė karšta vieta čia yra keptuvė, ir tai trumpai.</p>
+        <h2 id="recipe-title">Tinginio<br>receptas</h2>
+        <p>Su kondensuotu pienu, kakava ir sausainiais. Orkaitė šiandien laisva: vienintelė karšta vieta čia yra keptuvė, ir tai trumpai.</p>
       </div>
 
       <div class="recipe-base">
@@ -237,6 +241,20 @@
       <p class="review-disclaimer">Atsiliepimai išgalvoti. Sofa tikra.</p>
     </section>
   </main>
+
+  <nav class="more" aria-labelledby="more-title">
+    <h2 id="more-title">Kiti tinginiai</h2>
+    <ul>
+      <li><a href="be-kondensuoto-pieno/">Be kondensuoto pieno</a></li>
+      <li><a href="baltas-tinginys/">Baltas tinginys</a></li>
+      <li><a href="su-sokoladu/">Su šokoladu</a></li>
+      <li><a href="su-riesutais/">Su riešutais</a></li>
+      <li><a href="sveikas-tinginys/">Sveikesnis tinginys</a></li>
+      <li><a href="kalorijos/">Tinginio kalorijos</a></li>
+      <li><a href="kaip-laikyti/">Kaip laikyti tinginį</a></li>
+      <li><a href="nekepti-desertai/">Nekepti desertai</a></li>
+    </ul>
+  </nav>
 
   <footer class="site-footer">
     <p class="footer-big">EIK PAGULĖTI. JIS ŠĄLA.</p>

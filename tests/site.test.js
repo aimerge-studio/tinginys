@@ -39,9 +39,29 @@ describe("every page", () => {
         if (id) expect(readFileSync(file, "utf8"), `${page} links to missing ${link}`).toContain(`id="${id}"`);
       }
 
-      for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
+      const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+      for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        for (const item of JSON.parse(json)["@graph"]) {
+          if (item["@type"] !== "Recipe") continue;
+          const lines = [...item.recipeIngredient, ...item.recipeInstructions.map((step) => step.text)];
+          expect(lines.length).toBeGreaterThan(5);
+          for (const line of lines) expect(visible, `${page}: recipe data not on the page: ${line}`).toContain(line);
+        }
+      }
     });
   }
+
+  test("the sitemap and share images cover every page", () => {
+    const sitemap = readFileSync(join(SITE, "sitemap.xml"), "utf8");
+    const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort();
+    const indexed = pages.filter((page) => page !== "404.html");
+    expect(listed).toEqual(indexed.map((page) => BASE + page.replace(/index\.html$/, "")).sort());
+    for (const page of indexed) {
+      const image = first(read(page), /<meta property="og:image" content="([^"]+)"/);
+      expect(image).toBe(`${BASE}${page.replace("index.html", "og.png")}`);
+      expect(existsSync(join(SITE, image.slice(BASE.length))), `${page} has no share image`).toBe(true);
+    }
+  });
 
   test("titles and descriptions are not repeated", () => {
     for (const pattern of [/<title>([^<]+)</, /<meta name="description" content="([^"]+)"/]) {

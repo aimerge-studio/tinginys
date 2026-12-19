@@ -7,7 +7,17 @@
   const DISC_SIZE = 800;
   const DISC_CENTRE = 400;
   const DISC_RADIUS = 342;
-  const biscuitColours = ["#f7e2ba", "#edcb94", "#dcae6e", "#f9e8ca", "#c98f52"];
+  // Each recipe has its own cut face, chosen with <body data-cut="...">.
+  const cutStyles = {
+    classic: { base: "#25150f", shards: ["#f7e2ba", "#edcb94", "#dcae6e", "#f9e8ca", "#c98f52"] },
+    milk: { base: "#4a2c1b", shards: ["#f7e2ba", "#edcb94", "#dcae6e", "#f9e8ca"] },
+    white: { base: "#f3e4c6", shards: ["#c98f52", "#dcae6e", "#b87945", "#a8693a"] },
+    dark: { base: "#100604", shards: ["#edcb94", "#dcae6e", "#c98f52", "#3d1c10", "#572a18"] },
+    nuts: { base: "#25150f", shards: ["#f7e2ba", "#edcb94", "#a9683a", "#8a4c27", "#f5ead6", "#9c2f2a"] },
+    oats: { base: "#3d2415", shards: ["#e3cda4", "#c9a674", "#8d5a33", "#6f3f22", "#efe0c0"] }
+  };
+  const cutStyle = cutStyles[document.body.dataset.cut] || cutStyles.classic;
+  const biscuitColours = cutStyle.shards;
 
   function grams(value) {
     return `${numberFormat.format(value)} g`;
@@ -81,7 +91,7 @@
     ctx.beginPath();
     ctx.arc(DISC_CENTRE, DISC_CENTRE, DISC_RADIUS, 0, Math.PI * 2);
     ctx.clip();
-    ctx.fillStyle = "#25150f";
+    ctx.fillStyle = cutStyle.base;
     ctx.fillRect(0, 0, DISC_SIZE, DISC_SIZE);
 
     for (let i = 0; i < 850; i += 1) {
@@ -125,7 +135,7 @@
     const ctx = side.getContext("2d");
     const random = randomGenerator(Math.floor(Math.random() * 4294967296));
     const density = Math.min(1, Math.max(0, ratio * 1.65));
-    ctx.fillStyle = "#25150f";
+    ctx.fillStyle = cutStyle.base;
     ctx.fillRect(0, 0, side.width, side.height);
 
     const shardCount = density === 0 ? 0 : Math.round(45 + density * 90);
@@ -622,6 +632,39 @@
     updateMethod();
   }
 
+  // Recipe pages: the amounts live in the ingredient list, this only scales them.
+  function setupBatch() {
+    const input = document.getElementById("batch-people");
+    if (!input || !calculator) return;
+    const basePeople = Number(input.defaultValue);
+    const amounts = document.querySelectorAll("[data-amount]");
+    const status = document.getElementById("batch-status");
+
+    input.addEventListener("input", function () {
+      const people = Math.floor(Math.min(200, Math.max(0, Number(input.value) || 0)));
+      amounts.forEach(function (element) {
+        const unit = element.dataset.unit;
+        const amount = calculator.scaleAmount(Number(element.dataset.amount), people / basePeople, unit);
+        element.textContent = `${numberFormat.format(amount)} ${unit}`;
+      });
+      status.textContent = people
+        ? `Kiekiai ${people} ${calculator.plural(people, "žmogui", "žmonėms", "žmonių")}.`
+        : "Nulis valgytojų. Rąstelis lieka teorinis.";
+    });
+  }
+
+  function setupKcal() {
+    const input = document.getElementById("kcal-grams");
+    const output = document.getElementById("kcal-result");
+    if (!input || !output) return;
+    input.addEventListener("input", function () {
+      const amount = Math.min(5000, Math.max(0, Number(input.value) || 0));
+      output.textContent = `apie ${numberFormat.format(Math.round(amount * Number(input.dataset.kcal) / 500) * 5)} kcal`;
+    });
+  }
+
   setupCalculator();
   setupLazyMethod();
+  setupBatch();
+  setupKcal();
 })();

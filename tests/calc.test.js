@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-const { BASE_RECIPE, CAN_GRAMS, calculate, plural, roundTo } = require("../site/calc.js");
+const { BASE_RECIPE, CAN_GRAMS, calculate, plural, roundTo, scaleAmount } = require("../site/calc.js");
 
 describe("Lithuanian pluralisation", () => {
   test("handles teens, tens and repeating singular endings", () => {
@@ -107,4 +107,15 @@ describe("tinginys calculator", () => {
     expect(huge.ingredients.biscuits).toBe(20000);
     for (const grams of Object.values(huge.ingredients)) expect(Number.isFinite(grams)).toBe(true);
   });
+});
+
+test("any recipe scales to amounts a person can measure", () => {
+  expect(scaleAmount(397, 1, "g")).toBe(397);
+  expect(scaleAmount(180, 2, "g")).toBe(360);
+  expect(scaleAmount(25, 0.5, "g")).toBe(13);
+  expect(scaleAmount(150, 1.25, "ml")).toBe(190);
+  expect(scaleAmount(3, 0.25, "vnt.")).toBe(1);
+  expect(scaleAmount(180, 0, "g")).toBe(0);
+  expect(scaleAmount(180, -3, "g")).toBe(0);
+  expect(scaleAmount(180, "daug", "g")).toBe(0);
 });
