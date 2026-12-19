@@ -4,7 +4,8 @@ import { dirname, join, resolve } from "node:path";
 
 const SITE = resolve(import.meta.dir, "../site");
 const BASE = "https://aimerge-studio.github.io/tinginys/";
-const pages = [...new Bun.Glob("**/*.html").scanSync(SITE)].sort();
+// google*.html is the Search Console proof file, not a page.
+const pages = [...new Bun.Glob("**/*.html").scanSync(SITE)].filter((page) => !page.startsWith("google")).sort();
 const read = (page) => readFileSync(join(SITE, page), "utf8");
 const first = (html, pattern) => html.match(pattern)?.[1];
 
